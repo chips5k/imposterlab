@@ -1,28 +1,19 @@
-const electron = window.require("electron");
+import { getMockJSON } from "./mockData";
 
-const getJSON = (url) => {
-  return new Promise((resolve, reject) => {
-    const request = electron.remote.net.request(url);
-    request.on("response", (response) => {
-      let data = "";
-      response.on("end", () => {
-        try {
-          const json = JSON.parse(data);
-          resolve(json);
-        } catch (e) {
-          reject(e);
-        }
-      });
-      response.on("data", (chunk) => {
-        data += chunk;
-      });
+const getJSON = async (url) => {
+  const mocked = getMockJSON(url);
+  if (mocked) {
+    return mocked;
+  }
 
-      response.on("error", (e) => {
-        reject(e);
-      });
-    });
-    request.end();
-  });
+  if (window.electronAPI && typeof window.electronAPI.getJSON === "function") {
+    return window.electronAPI.getJSON(url);
+  }
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  return response.json();
 };
 
 export { getJSON };

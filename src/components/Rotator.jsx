@@ -66,7 +66,7 @@ const Nav = styled.div`
 const NavItem = styled.div`
   width: 0.5em;
   border-radius: 100em;
-  background: ${({ focus }) => (focus ? "white" : "rgba(255,255,255,0.5)")};
+  background: ${({ $focus }) => ($focus ? "white" : "rgba(255,255,255,0.5)")};
   height: 0.5em;
   margin: 0em 0.5em;
 `;
@@ -103,7 +103,7 @@ const SliderFrame = styled.div`
 const Slider = styled.div`
   display: flex;
   transition: 0.5s;
-  transform: translateX(${({ translate }) => translate});
+  transform: translateX(${({ $translate }) => $translate});
 `;
 
 const Item = styled.div``;
@@ -118,17 +118,17 @@ const StyledLoader = styled.div`
   width: 100%;
   align-items: center;
   justify-content: center;
-  display: ${({ visible }) => (visible ? "flex" : "none")};
+  display: ${({ $visible }) => ($visible ? "flex" : "none")};
 `;
 
 const Loader = ({ visible, focus }) => (
-  <StyledLoader focus={focus} visible={visible}>
+  <StyledLoader $focus={focus} $visible={visible}>
     <SpinnerRotator />
   </StyledLoader>
 );
 
 const StyledImage = styled.img`
-  display: ${({ visible }) => (visible ? "block" : "none")};
+  display: ${({ $visible }) => ($visible ? "block" : "none")};
   width: 100vw;
 `;
 
@@ -140,10 +140,10 @@ const Image = ({ src, focus, alt }) => {
       <Loader focus={focus} visible={!loaded} />
       <StyledImage
         src={src}
-        focus={focus}
+        $focus={focus}
         alt={alt}
         onLoad={() => setLoaded(true)}
-        visible={loaded}
+        $visible={loaded}
       />
     </React.Fragment>
   );
@@ -188,12 +188,12 @@ const Rotator = React.forwardRef(({ title, active }, ref) => {
       <NavContainer>
         <Nav>
           {items.map((n, i) => (
-            <NavItem key={"nav-" + n.name} focus={i === selectedIndex} />
+            <NavItem key={"nav-" + n.name} $focus={i === selectedIndex} />
           ))}
         </Nav>
       </NavContainer>
       <SliderFrame>
-        <Slider translate={translate}>
+        <Slider $translate={translate}>
           {items.map((n, i) => (
             <Item key={n.name}>
               <Image focus={i === selectedIndex} alt={n.name} src={n.url} />

@@ -74,7 +74,7 @@ const Slider = styled.div`
   display: flex;
   min-width: 900px;
   transition: 0.5s;
-  transform: translateX(${({ translate }) => translate});
+  transform: translateX(${({ $translate }) => $translate});
 `;
 
 const Item = styled.div`
@@ -88,9 +88,9 @@ const Item = styled.div`
 const StyledImage = styled.img`
   width: 100%;
   border-radius: 0.5em;
-  display: ${({ visible }) => (visible ? "block" : "none")};
-  border: ${({ focus }) =>
-    focus ? "5px solid white" : "5px solid rgba(255,255,255,0)"};
+  display: ${({ $visible }) => ($visible ? "block" : "none")};
+  border: ${({ $focus }) =>
+    $focus ? "5px solid white" : "5px solid rgba(255,255,255,0)"};
 `;
 
 const SpinnerRack = () => {
@@ -104,14 +104,14 @@ const StyledLoader = styled.div`
   align-items: center;
   justify-content: center;
   background: rgba(255, 255, 255, 0.05);
-  display: ${({ visible }) => (visible ? "flex" : "none")};
+  display: ${({ $visible }) => ($visible ? "flex" : "none")};
   border-radius: 0.5em;
-  border: ${({ focus }) =>
-    focus ? "5px solid white" : "5px solid rgba(255,255,255,0)"};
+  border: ${({ $focus }) =>
+    $focus ? "5px solid white" : "5px solid rgba(255,255,255,0)"};
 `;
 
 const Loader = ({ visible, focus }) => (
-  <StyledLoader focus={focus} visible={visible}>
+  <StyledLoader $focus={focus} $visible={visible}>
     <SpinnerRack />
   </StyledLoader>
 );
@@ -124,10 +124,10 @@ const Image = ({ src, focus, alt }) => {
       <Loader focus={focus} visible={!loaded} />
       <StyledImage
         src={src}
-        focus={focus}
+        $focus={focus}
         alt={alt}
         onLoad={() => setLoaded(true)}
-        visible={loaded}
+        $visible={loaded}
       />
     </React.Fragment>
   );
@@ -180,7 +180,7 @@ const Rack = React.forwardRef(({ title, type, filter, active }, ref) => {
         <SpinnerSmall visible={loading} />
       </Header>
       <SliderFrame>
-        <Slider translate={translate}>
+        <Slider $translate={translate}>
           {items.map((n, i) => (
             <Item key={n.name}>
               <Image

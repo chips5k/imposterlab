@@ -5,8 +5,8 @@ import { StateProvider, StateContext, DispatchContext } from "./GlobalState";
 
 import { PlayCircle as Logo } from "@styled-icons/ionicons-sharp";
 
-import Rack from "./components/Rack.js";
-import Rotator from "./components/Rotator.js";
+import Rack from "./components/Rack";
+import Rotator from "./components/Rotator";
 
 const Header = styled.header`
   background: black;
@@ -50,11 +50,11 @@ const PrimaryNavButton = styled.button`
   border-radius: 3em;
   color: white;
   transition: 0.5s;
-  background: ${({ active }) =>
-    active ? "rgba(255,255,255,0.15)" : "rgba(255,255,255,0)"};
+  background: ${({ $active }) =>
+    $active ? "rgba(255,255,255,0.15)" : "rgba(255,255,255,0)"};
   border: 0.2em solid
-    ${({ active }) =>
-      active ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0)"}; ;
+    ${({ $active }) =>
+      $active ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0)"}; ;
 `;
 
 const PrimaryNav = ({ selectedRef, refs }) => {
@@ -82,7 +82,7 @@ const PrimaryNav = ({ selectedRef, refs }) => {
     return (
       <StyledPrimaryNav>
         <PrimaryNavButton
-          active={selectedRef === refs.login}
+          $active={selectedRef === refs.login}
           ref={refs.login}
           onClick={push("Login")}
         >
@@ -95,35 +95,35 @@ const PrimaryNav = ({ selectedRef, refs }) => {
   return (
     <StyledPrimaryNav>
       <PrimaryNavButton
-        active={selectedRef === refs.tv}
+        $active={selectedRef === refs.tv}
         ref={refs.tv}
         onClick={push("TV")}
       >
         TV
       </PrimaryNavButton>
       <PrimaryNavButton
-        active={selectedRef === refs.movies}
+        $active={selectedRef === refs.movies}
         ref={refs.movies}
         onClick={push("Movies")}
       >
         Movies
       </PrimaryNavButton>
       <PrimaryNavButton
-        active={selectedRef === refs.simulcast}
+        $active={selectedRef === refs.simulcast}
         ref={refs.simulcast}
         onClick={push("Simulcast")}
       >
         Simulcast
       </PrimaryNavButton>
       <PrimaryNavButton
-        active={selectedRef === refs.kids}
+        $active={selectedRef === refs.kids}
         ref={refs.kids}
         onClick={push("Kids")}
       >
         Kids
       </PrimaryNavButton>
       <PrimaryNavButton
-        active={selectedRef === refs.watchlist}
+        $active={selectedRef === refs.watchlist}
         ref={refs.watchlist}
         onClick={push("Watchlist")}
       >
@@ -138,7 +138,7 @@ const RacksHoist = styled.div`
 `;
 const Focuser = styled.div`
   transition: 0.5s;
-  transform: translateY(${({ translateY }) => translateY});
+  transform: translateY(${({ $translateY }) => $translateY});
 `;
 const FocusFrame = styled.div`
   overflow: hidden;
@@ -246,7 +246,7 @@ const App = () => {
         <PrimaryNav selectedRef={selectedRef} refs={refs} />
       </Header>
       <FocusFrame>
-        <Focuser translateY={translateY}>
+        <Focuser $translateY={translateY}>
           <Rotator
             ref={refs.racks.rotator}
             active={refs.racks.rotator === selectedRef}
