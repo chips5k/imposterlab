@@ -18,11 +18,11 @@ https://github.com/user-attachments/assets/2f1634df-2c05-4e19-b40c-4c7bd58a2f6f
    ```
 2. Install dependencies:
    ```bash
-   cd imposterlab && yarn install
+   cd imposterlab && pnpm install
    ```
 3. Start the desktop application:
    ```bash
-   yarn electron-dev
+   pnpm dev
    ```
 
 ## Design Notes
